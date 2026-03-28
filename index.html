@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>KeyMatch - Clés Harmoniques pour DJs</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <button id="themeToggle" class="theme-btn" onclick="toggleTheme()" title="Basculer le thème">🌙</button>
+        
+        <div class="header">
+            <div class="title-section">
+                <h1>🎵 KeyMatch</h1>
+            </div>
+            <p>KeyMatch aide les DJs à trouver rapidement les clés compatibles pour mixer harmonieusement.</p>
+            <p>En utilisant l'algorithme de Camelot, KeyMatch identifie les clés compatibles pour chaque morceau de musique, facilitant ainsi la création de sets fluides et agréables à écouter.</p>
+        </div>
+        
+        <div class="controls">
+            <select id="keySelect"></select>
+            <button onclick="findMatches()" class="search-btn">🔍 Trouver les clés compatibles</button>
+        </div>
+
+        <div class="batch-analysis">
+            <h2>📁 Analyse en lot</h2>
+            <div id="dropZone" class="drop-zone">
+                <p>Glissez-déposez un dossier ici pour analyser les clés de vos morceaux</p>
+                <p>ou</p>
+                <input type="file" id="fileInput" webkitdirectory multiple style="display: none;">
+                <button onclick="document.getElementById('fileInput').click()" class="upload-btn">📂 Sélectionner un dossier</button>
+            </div>
+            <button id="analyzeBtn" onclick="analyzeFiles()" class="analyze-btn" style="display: none;">🔍 Analyser les fichiers</button>
+            <button id="exportBtn" onclick="exportResults()" class="export-btn" style="display: none;">📊 Exporter les résultats</button>
+            <button id="playlistBtn" onclick="generatePlaylist()" class="playlist-btn" style="display: none;">🎵 Générer playlist compatible</button>
+            <button id="debugBtn" onclick="toggleDebug()" class="debug-btn" style="display: none;">🔍 Debug</button>
+            <button id="clearBtn" onclick="clearResults()" class="clear-btn" style="display: none;">🗑️ Effacer les résultats</button>
+            <div id="batchResults" class="batch-results"></div>
+        </div>
+
+        <div class="main-content">
+            <div class="wheel-section">
+                <h2>🎡 Roue de Camelot</h2>
+                <canvas id="camelotWheel" width="400" height="400"></canvas>
+            </div>
+
+            <div class="resultat" id="resultat"></div>
+        </div>
+        
+        <script src="script.js"></script>
+    </body>
+</html>
